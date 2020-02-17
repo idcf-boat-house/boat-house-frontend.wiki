@@ -18,11 +18,10 @@
 - 与构建工具集成，如Java Maven和Net中的msbuild/dotnet core, 可以结合IDE和命令行来触发，也可以通过命令行来触发，需要结合Sonar提供的命令行工具或插件使用。
 
 **Sonarqube 使用流程**
-![image.png](.attachments/20200217153130.png)
-
-**Sonarqube 结构**
 ![image.png](.attachments/20200217153214.png)
 
+**Sonarqube 结构**
+![image.png](.attachments/20200217153130.png)
 
 ## 安装和配置
 
@@ -35,7 +34,7 @@ services:
   sonarqube:
     image: sonarqube
     ports:
-      - "80:9000"
+      - "9000:9000"
     networks:
       - sonarnet
     environment:
@@ -76,7 +75,7 @@ volumes:
 ![image.png](.attachments/image-e183fea0-cf59-4c6e-a21c-28954e8003aa.png)
 - 命令运行成功后，运行`docker ps`查看容器，确保容器处于运行状态
 ![image.png](.attachments/image-d048b288-65f9-4bba-8323-1f8da79a107b.png)
-- 使用浏览器打开地址：`http://localhost/`,访问SonarQube站点
+- 使用浏览器打开地址：`http://localhost:9000/`,访问SonarQube站点
 
 - 使用`admin/admin`登陆
 ![image.png](.attachments/image-574155f1-4b3a-4439-8918-67dc86ff25c9.png)
@@ -98,7 +97,7 @@ volumes:
 - 运行cmd,进入java项目目录，根据上一章节中创建的Sonarqube 项目后显示的mvm命令，执行代码分析,类似如下命令：
 ![image.png](.attachments/image-18ef31cf-a484-46d3-94a8-584670a95984.png)
 ```
-mvn sonar:sonar -Dsonar.projectKey=demo -Dsonar.host.url=http://localhost -Dsonar.login=2c505c949f51b0a00f05fdcae8419600cadf97e8
+mvn sonar:sonar -Dsonar.projectKey=demo -Dsonar.host.url=http://localhost:9000 -Dsonar.login=2c505c949f51b0a00f05fdcae8419600cadf97e8
 ```
 
 - 执行以上命令后，会自动下载jar,等待下载完成
@@ -124,7 +123,7 @@ mvn sonar:sonar -Dsonar.projectKey=demo -Dsonar.host.url=http://localhost -Dsona
 ![image.png](.attachments/image-5e97f9a8-86b0-4309-955f-cbedd2afa368.png)
 
 - 打开源码目录执行以下命令：
-`dotnet-sonarscanner begin /k:"csharp-demo" /d:sonar.host.url="http://localhost" /d:sonar.login="fd4bc37aeb5d851fef9585e0edbefb236b832935"`
+`dotnet-sonarscanner begin /k:"csharp-demo" /d:sonar.host.url="http://localhost:9000" /d:sonar.login="fd4bc37aeb5d851fef9585e0edbefb236b832935"`
 
 ![image.png](.attachments/image-b61459aa-d363-41ab-baf8-5eeb16871363.png)
 
@@ -153,7 +152,7 @@ mvn sonar:sonar -Dsonar.projectKey=demo -Dsonar.host.url=http://localhost -Dsona
 
 - 运行命令执行分析(命令来自于上一步创建的项目向导)：
 
-`sonar-scanner.bat -D"sonar.projectKey=python-demo" -D"sonar.sources=." -D"sonar.host.url=http://localhost" -D"sonar.login=e2a3a351ed96f3dd643ae9ff0a96de304bb96928"`
+`sonar-scanner.bat -D"sonar.projectKey=python-demo" -D"sonar.sources=." -D"sonar.host.url=http://localhost:9000" -D"sonar.login=e2a3a351ed96f3dd643ae9ff0a96de304bb96928"`
 
 - 还可以通过使用配置文件：`sonar-project.properties`，保存上面命令行参数的方式来触发代码分析。
 
@@ -161,7 +160,7 @@ mvn sonar:sonar -Dsonar.projectKey=demo -Dsonar.host.url=http://localhost -Dsona
 
 ```
 #host url
-sonar.host.url=http://localhost
+sonar.host.url=http://localhost:9000
 
 #login key
 sonar.login=e2a3a351ed96f3dd643ae9ff0a96de304bb96928
@@ -272,7 +271,7 @@ sonar.sourceEncoding=UTF-8
 
             <!--以下属性请根据Sonarqube环境信息和maven项目修改-->
             <properties>
-                <sonar.host.url>http://localhost</sonar.host.url>
+                <sonar.host.url>http://localhost:9000</sonar.host.url>
                 <sonar.login>8f30470aedb60a542d69302e6628a2e7e4d8862d</sonar.login>
                 <sonar.projectKey>BoatHouse-product-service</sonar.projectKey>
                 <sonar.projectName>BoatHouse-product-service</sonar.projectName>
