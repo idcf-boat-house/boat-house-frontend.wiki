@@ -2,7 +2,7 @@
 
 本wiki库包含通过 Boat Houses 社区共创产生的各类DevOps实践指南
 
-[项目基础环境介绍](https://github.com/idcf-boat-house/boat-house/wiki/%E9%A1%B9%E7%9B%AE%E5%8D%8F%E4%BD%9C%E6%B5%81%E7%A8%8B)
+[项目基础环境介绍](https://github.com/idcf-boat-house/boat-house/wiki/00-%E9%A1%B9%E7%9B%AE%E5%9F%BA%E7%A1%80%E7%8E%AF%E5%A2%83%E4%BB%8B%E7%BB%8D)
 
 [项目协作流程](https://github.com/idcf-boat-house/boat-house/wiki/%E9%A1%B9%E7%9B%AE%E5%8D%8F%E4%BD%9C%E6%B5%81%E7%A8%8B)
 
