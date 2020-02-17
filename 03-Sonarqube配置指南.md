@@ -18,11 +18,10 @@
 - 与构建工具集成，如Java Maven和Net中的msbuild/dotnet core, 可以结合IDE和命令行来触发，也可以通过命令行来触发，需要结合Sonar提供的命令行工具或插件使用。
 
 **Sonarqube 使用流程**
-![image.png](.attachments/20200217153130.png)
-
-**Sonarqube 结构**
 ![image.png](.attachments/20200217153214.png)
 
+**Sonarqube 结构**
+![image.png](.attachments/20200217153130.png)
 
 ## 安装和配置
 
