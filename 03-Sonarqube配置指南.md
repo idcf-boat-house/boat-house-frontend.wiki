@@ -2,20 +2,27 @@
 
 # 概述
 
-本文档介绍了以下内容，主要是Sonarqube docker的部署和各语言的代码分析配置（包括本地环境和Azure线上环境）：
+**本文档介绍了以下内容**，主要是Sonarqube docker的部署和各语言的代码分析配置（包括本地环境和Azure线上环境）：
 
 - Sonarqube docker 版本的安装配置
-- java Maven环境安装与代码分析（Windows）
-- C# (或者VB.Net) 代码分析执行与配置（Windows，net core global dotnet-sonarscanner）
-- Python (其他语言，如JS、TS、GO、PHP) 代码分析执行与配置（Windows）
+- java Maven环境安装与代码分析（Windows）- 
 - IntelliJ IDEA 集成Sonarqube代码分析
 - 在Maven pom文件中集成Sonarqube代码分析，并在IntelliJ IDEA 构建时执行分析
+- C# (或者VB.Net) 代码分析执行与配置（Windows，net core global dotnet-sonarscanner）
+- Python (其他语言，如JS、TS、GO、PHP) 代码分析执行与配置（Windows）
 
-总体来说，Sonarqube代码分析执行方式分为三种：
+**总体来说，Sonarqube代码分析执行方式分为三种**：
 
 - 与IDE集成，通常需要IDE插件（如 IntelliJ IDEA的SonarLite），一般不会上传分析报告至Sonarqube服务器，适用于开发人员日常场景。
 - 使用命令行执行，通常是用于与流水线集成，参数可以通过命令行传递，或者是通过xml配置文件（sonar-project.properties），适用于所有语言，这种方式需要结合Sonar提供的命令行工具使用
 - 与构建工具集成，如Java Maven和Net中的msbuild/dotnet core, 可以结合IDE和命令行来触发，也可以通过命令行来触发，需要结合Sonar提供的命令行工具或插件使用。
+
+**Sonarqube 使用流程**
+![image.png](.attachments/20200217153130.png)
+
+**Sonarqube 结构**
+![image.png](.attachments/20200217153214.png)
+
 
 ## 安装和配置
 
