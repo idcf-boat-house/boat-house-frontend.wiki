@@ -2,6 +2,8 @@
 
 本wiki库包含通过 Boat Houses 社区共创产生的各类DevOps实践指南
 
+[项目基础环境介绍](https://github.com/idcf-boat-house/boat-house/wiki/%E9%A1%B9%E7%9B%AE%E5%8D%8F%E4%BD%9C%E6%B5%81%E7%A8%8B)
+
 [项目协作流程](https://github.com/idcf-boat-house/boat-house/wiki/%E9%A1%B9%E7%9B%AE%E5%8D%8F%E4%BD%9C%E6%B5%81%E7%A8%8B)
 
 [Sonarqube配置指南](https://github.com/idcf-boat-house/boat-house-devops/wiki/Sonarqube%E9%85%8D%E7%BD%AE%E6%8C%87%E5%8D%97)
