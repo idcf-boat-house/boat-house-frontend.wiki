@@ -49,46 +49,49 @@ services:
 *示例代码*
 
 ```c#
-private IWebDriver _driver;
+public abstract class BaseTest
+{
+    private IWebDriver _driver;
 
-        public string Url => "http://www.baidu.com";
+    public string Url => "http://52.187.72.74:5001/#/FoodCategory";
 
-		public IWebDriver GetDriver(DriverOptions options)
-		{
-            //InternetExplorerOptions Options = new InternetExplorerOptions();
-            if (_driver == null){
-                _driver = new RemoteWebDriver(new Uri("http://localhost:4444/wd/hub/"), options.ToCapabilities(), TimeSpan.FromSeconds(600));
-            }
+    public IWebDriver GetDriver(DriverOptions options)
+    {
+        //InternetExplorerOptions Options = new InternetExplorerOptions();
+        if (_driver == null)
+        {
+            _driver = new RemoteWebDriver(new Uri("http://localhost:4444/wd/hub/"), options.ToCapabilities(), TimeSpan.FromSeconds(600));
+        }
 
-            return _driver;
-		}
+        return _driver;
+    }
+}
 
     
 ```
 
 ```c#
 [Fact]
-        public void Test1()
-        {
-            using (var driver = GetDriver(new ChromeOptions()))
-			{
-				driver.Navigate().GoToUrl(Url);
-                driver.FindElement(By.LinkText("新闻")).Click();
-                Assert.Equal("百度新闻——海量中文资讯平台", driver.Title);
-			}
-        }
+public void AddFoodCategory()
+{
 
+    using (var driver = GetDriver(new ChromeOptions()))
+    {
+        driver.Navigate().GoToUrl(Url);
+        driver.FindElement(By.CssSelector(".btn-primary")).Click();
 
-        [Fact]
-        public void Test2()
-        {
-            using (var driver = GetDriver(new FirefoxOptions()))
-            {
-                driver.Navigate().GoToUrl(Url);
-                driver.FindElement(By.LinkText("新闻")).Click();
-                Assert.Equal("百度新闻——海量中文资讯平台", driver.Title);
-            }
-        }
+        driver.FindElement(By.Id("food-category-name")).Click();
+        driver.FindElement(By.Id("food-category-name")).Click();
+
+        driver.FindElement(By.Id("food-category-name")).SendKeys("蔬菜");
+        driver.FindElement(By.Id("food-category-description")).Click();
+        driver.FindElement(By.Id("food-category-description")).SendKeys("蔬菜");
+        //var text = driver.FindElement(By.Id("food-category-description")).GetProperty("value");
+        driver.FindElement(By.CssSelector("#add-modal .btn-outline-primary")).Click();
+        var latsTitle = driver.FindElement(By.CssSelector(".el-table__fixed-body-wrapper .el-table__row:last-child .el-table_1_column_3 .cell")).GetProperty("innerHTML");
+        Assert.Equal("蔬菜", latsTitle);
+    }
+}
 ```
 
 *测试结果*
