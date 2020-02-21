@@ -338,6 +338,12 @@ sudo sysctl -a|grep vm.max_map_count
 
 - 成功运行后，运行 `curl http://localhost:9000/` 以验证是否正常运行.
 
+## 与流水线集成
+
+可参考这个PR的文件变更：
+
+https://github.com/idcf-boat-house/boat-house/pull/76/files
+
 
 
 
