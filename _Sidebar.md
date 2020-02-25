@@ -13,7 +13,7 @@
 * [[项目基础环境介绍]]
 * [[快速开发指南]]
 * [[验收标准（Accept Criteria）]]
-* [[完成标准（Definition of Done）]]
+* [[完成标准（DoD）]]
 
 
 
