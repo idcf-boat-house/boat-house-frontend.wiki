@@ -1,5 +1,3 @@
-# Boat House 完成规范
-
 真正把事情做完（Done）,实现內建质量（Build-In Quality）,才能让我们快速奔跑，所以我们需要约定好完成标准（Definition Of Done）。
 
 本文档定义了Boat House开源共创项目的完成规范，请共创团队以及社区贡献者遵照执行，维护团队在review PR时按照此标准执行。
