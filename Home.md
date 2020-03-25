@@ -198,7 +198,7 @@ DevOps社区共创接收厂商参与。由于DevOps工具链非常复杂，其�
 >
 >一直支持你的Gordon”
 
-欢迎关注IDCF服务号，获取更多知识服务。
+感兴趣的小伙伴，扫描以下二维码即可报名参与
 
-![IDCF服务号](images/idcf-wechat.png)
+
 
